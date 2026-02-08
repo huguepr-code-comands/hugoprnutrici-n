@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hugo Pérez Rosas - Transformaciones Reales, Resultados Garantizados</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            line-height: 1.7;
+            color: #e0e0e0;
+            background: #000000;
+        }
+
+        section {
+            scroll-margin-top: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #000000;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 3px solid #8BC34A;
+            position: relative;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .menu-btn {
+            background: #8BC34A;
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-btn:hover {
+            background: #7AA93C;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 195, 74, 0.4);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: #2a2a2a;
+            min-width: 280px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #8BC34A;
+            margin-top: 5px;
+        }
+
+        .dropdown-content a {
+            color: #e0e0e0;
+            padding: 15px 20px;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s;
+            border-bottom: 1px solid #444;
+            font-size: 1em;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background: #8BC34A;
+            color: #000;
+            padding-left: 30px;
+        }
+
+        .nav-menu:hover .dropdown-content {
+            display: block;
+        }
+
+        .logo {
+            max-width: 200px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 20px rgba(139, 195, 74, 0.5));
+            animation: logoEntrance 2.5s ease-out forwards;
+        }
+
+        @keyframes logoEntrance {
+            0% {
+                transform: scale(0.3) rotate(-180deg);
+                opacity: 0;
+                filter: drop-shadow(0 0 20px rgba(139, 195, 74, 0.5)) grayscale(100%) brightness(200%);
+            }
+            60% {
+                transform: scale(1.1) rotate(10deg);
+                opacity: 1;
+            }
+            80% {
+                transform: scale(0.95) rotate(-5deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+                filter: drop-shadow(0 0 20px rgba(139, 195, 74, 0.5)) grayscale(0%) brightness(100%);
+            }
+        }
+
+        .logo:hover {
+            animation: logoFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            color: #8BC34A;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero .subtitle {
+            font-size: 2em;
+            color: #F44336;
+            margin-bottom: 30px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .hero .promise {
+            font-size: 1.3em;
+            color: #d0d0d0;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        /* CTA Buttons */
+        .cta-primary {
+            display: inline-block;
+            background: #8BC34A;
+            color: #000;
+            padding: 20px 50px;
+            font-size: 1.4em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px rgba(139, 195, 74, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-primary:hover {
+            background: #7AA93C;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(139, 195, 74, 0.6);
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            background: #F44336;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.4em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px rgba(244, 67, 54, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-secondary:hover {
+            background: #D32F2F;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(244, 67, 54, 0.6);
+        }
+
+        /* Social Proof Section */
+        .social-proof {
+            background: #0a0a0a;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .social-proof h2 {
+            font-size: 2.5em;
+            color: #8BC34A;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            padding: 80px 20px;
+            border-top: 3px solid #8BC34A;
+            border-bottom: 3px solid #F44336;
+        }
+
+        .services-section h2 {
+            font-size: 3em;
+            color: #8BC34A;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #2a2a2a;
+            padding: 40px 30px;
+            border-radius: 15px;
+            border: 2px solid #8BC34A;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 195, 74, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #F44336;
+            box-shadow: 0 15px 40px rgba(139, 195, 74, 0.3);
+        }
+
+        .service-number {
+            font-size: 3em;
+            color: #F44336;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 {
+            color: #8BC34A;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .service-card p {
+            color: #d0d0d0;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        /* Results Carousel */
+        .results-section {
+            background: #0f0f0f;
+            padding: 50px 0;
+            overflow: hidden;
+            border-top: 2px solid #8BC34A;
+            border-bottom: 2px solid #F44336;
+        }
+
+        .carousel-container {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 25px;
+            animation: scroll 35s linear infinite;
+        }
+
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        .result-image {
+            height: 400px;
+            width: auto;
+            border-radius: 15px;
+            border: 3px solid #8BC34A;
+            box-shadow: 0 8px 25px rgba(139, 195, 74, 0.3);
+            flex-shrink: 0;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Success Stories */
+        .success-stories {
+            background: #000000;
+            padding: 80px 20px;
+        }
+
+        .success-story {
+            max-width: 1100px;
+            margin: 60px auto;
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 50px;
+            border: 2px solid #8BC34A;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .success-story h3 {
+            font-size: 2.2em;
+            color: #8BC34A;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .story-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .story-image {
+            flex: 0 0 350px;
+            max-width: 350px;
+            border-radius: 15px;
+            border: 3px solid #F44336;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .story-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .results-box {
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #8BC34A;
+            margin: 25px 0;
+        }
+
+        .results-box h4 {
+            color: #F44336;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .results-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .results-box li {
+            font-size: 1.2em;
+            color: #d0d0d0;
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .results-box li:before {
+            content: "✓";
+            color: #8BC34A;
+            font-weight: bold;
+            font-size: 1.4em;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: #0f0f0f;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #8BC34A;
+            margin: 30px 0;
+            font-style: italic;
+            font-size: 1.2em;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            text-align: right;
+            color: #8BC34A;
+            font-weight: bold;
+            margin-top: 15px;
+            font-style: normal;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            background: #1a1a1a;
+            padding: 80px 20px;
+        }
+
+        .how-it-works h2 {
+            font-size: 3em;
+            color: #8BC34A;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .steps {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .step {
+            background: #2a2a2a;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #8BC34A;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateX(10px);
+            border-left-color: #F44336;
+        }
+
+        .step h3 {
+            color: #F44336;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .step p {
+            font-size: 1.2em;
+            color: #d0d0d0;
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about {
+            background: #000000;
+            padding: 80px 20px;
+        }
+
+        .about-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-image {
+            flex: 0 0 400px;
+            max-width: 400px;
+            border-radius: 20px;
+            border: 3px solid #8BC34A;
+            box-shadow: 0 10px 40px rgba(139, 195, 74, 0.3);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5em;
+            color: #8BC34A;
+            margin-bottom: 30px;
+        }
+
+        .about-text p {
+            font-size: 1.2em;
+            color: #d0d0d0;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Credentials */
+        .credentials {
+            background: #1a1a1a;
+            padding: 80px 20px;
+        }
+
+        .credentials h2 {
+            font-size: 2.5em;
+            color: #8BC34A;
+            text-align: center;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .certificates-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+        }
+
+        .certificate-item {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #8BC34A;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .certificate-item:hover {
+            transform: scale(1.05);
+        }
+
+        .certificate-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, #8BC34A 0%, #7AA93C 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3em;
+            color: #000;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .final-cta p {
+            font-size: 1.5em;
+            color: #000;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-final-btn {
+            display: inline-block;
+            background: #000;
+            color: #8BC34A;
+            padding: 25px 60px;
+            font-size: 1.6em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            text-transform: uppercase;
+        }
+
+        .cta-final-btn:hover {
+            background: #1a1a1a;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Footer */
+        footer {
+            background: #000000;
+            color: #8BC34A;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid #8BC34A;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            color: #8BC34A;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover {
+            color: #F44336;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2em; }
+            .hero .subtitle { font-size: 1.4em; }
+            .cta-primary, .cta-secondary { 
+                padding: 15px 30px; 
+                font-size: 1.1em; 
+                display: block;
+                margin: 10px auto;
+                max-width: 300px;
+            }
+            .result-image { height: 300px; }
+            .story-image, .about-image { 
+                flex: 0 0 100%; 
+                max-width: 100%; 
+            }
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+            .step, .success-story { padding: 25px; }
+            
+            /* Mobile menu adjustments */
+            .nav-menu {
+                position: static;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+            
+            .dropdown-content {
+                right: auto;
+                left: 50%;
+                transform: translateX(-50%);
+                min-width: 250px;
+            }
+
+            /* Services section mobile */
+            .services-section h2 {
+                font-size: 2em;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .service-card {
+                padding: 30px 20px;
+            }
+
+            .service-number {
+                font-size: 2.5em;
+            }
+
+            .service-card h3 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="inicio">
+            <!-- Navigation Menu -->
+            <div class="nav-menu">
+                <button class="menu-btn">☰ Menú</button>
+                <div class="dropdown-content">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#servicios">Mis Servicios</a>
+                    <a href="#resultados">Resultados Comprobados</a>
+                    <a href="#casos-exito">Casos de Éxito</a>
+                    <a href="#como-funciona">Cómo Funciona</a>
+                    <a href="#sobre-mi">Sobre Mí</a>
+                    <a href="#credenciales">Credenciales</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+            </div>
+
+            <img src="logo.png" alt="Hugo Pérez Rosas - Nutriólogo" class="logo">
+            <h1>¡Transforma Tu Cuerpo En 90 Días!</h1>
+            <p class="subtitle">Así es Como Ayudo a Mis Clientes a Perder de 8 a 15 Kilos, Ganar Masa Muscular y Sentirse Increíbles</p>
+            <p class="promise">(Sin Dietas Extremas, Sin Pasar Hambre & Sin Horas Interminables en el Gimnasio)</p>
+            
+            <div style="margin: 40px 0;">
+                <a href="https://wa.me/524521828796" class="cta-primary">¡Agenda Tu Consulta GRATIS!</a>
+                <a href="https://www.linkedin.com/in/hugo-perez-rosas-811b451aa/" class="cta-secondary">Conóceme en LinkedIn</a>
+            </div>
+            
+            <p style="color: #F44336; font-size: 1.3em; margin-top: 30px; font-weight: bold;">
+                ** CUPOS LIMITADOS - ¡SOLO 5 ESPACIOS DISPONIBLES ESTE MES! **
+            </p>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services-section" id="servicios">
+            <h2>Mis Servicios Especializados</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-number">01</span>
+                    <h3>Come lo que quieras, de manera saludable</h3>
+                    <p>Disfruta de tus comidas favoritas sin culpa. Te enseño a comer rico, variado y nutritivo sin restricciones extremas.</p>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-number">02</span>
+                    <h3>Logra tu peso ideal</h3>
+                    <p>Control efectivo de sobrepeso y obesidad con planes personalizados que se adaptan a tu estilo de vida y objetivos.</p>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-number">03</span>
+                    <h3>Nutrición Específica</h3>
+                    <p>Manejo especializado para Diabetes, Hipertensión y Colesterol Alto. Mejora tu salud con alimentación terapéutica.</p>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-number">04</span>
+                    <h3>Aumento de músculo y rendimiento deportivo</h3>
+                    <p>Nutrición deportiva profesional para maximizar tus resultados en el gimnasio y mejorar tu desempeño atlético.</p>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-number">05</span>
+                    <h3>Asesorías a tu medida</h3>
+                    <p>Consultas presenciales a domicilio en Guadalajara o en línea desde cualquier parte del mundo. ¡Tú eliges!</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="https://wa.me/524521828796" class="cta-primary">¡Quiero Agendar Mi Consulta!</a>
+            </div>
+        </section>
+
+        <!-- Results Carousel -->
+        <section class="results-section" id="resultados">
+            <div class="carousel-container">
+                <div class="carousel-track">
+                    <img src="resultado1.png" alt="Transformación Real" class="result-image">
+                    <img src="resultado2.png" alt="Transformación Real" class="result-image">
+                    <img src="resultado3.png" alt="Transformación Real" class="result-image">
+                    <img src="resultado4.png" alt="Transformación Real" class="result-image">
+                    <img src="resultado1.png" alt="Transformación Real" class="result-image">
+                    <img src="resultado2.png" alt="Transformación Real" class="result-image">
+                    <img src="resultado3.png" alt="Transformación Real" class="result-image">
+                    <img src="resultado4.png" alt="Transformación Real" class="result-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories -->
+        <section class="success-stories" id="casos-exito">
+            <h2 style="font-size: 3em; color: #8BC34A; text-align: center; margin-bottom: 60px; text-transform: uppercase;">
+                ¡Así He Ayudado a Cientos de Personas Como Tú a Lograr Sus Metas!
+            </h2>
+
+            <!-- Story 1 -->
+            <div class="success-story">
+                <h3>De 94kg a 79kg: María Transforma su Vida en Solo 90 Días</h3>
+                <div class="story-content">
+                    <img src="resultado2.png" alt="Transformación de María" class="story-image">
+                    <div class="story-text">
+                        <div class="results-box">
+                            <h4>RESULTADOS INCREÍBLES:</h4>
+                            <ul>
+                                <li>Perdió 15 kilos en 90 días</li>
+                                <li>Redujo 8cm de cintura</li>
+                                <li>Aumentó su energía en un 300%</li>
+                                <li>Pasó de talla 12 a talla 8</li>
+                                <li>Mejoró sus análisis de colesterol y glucosa</li>
+                            </ul>
+                        </div>
+                        <div class="testimonial">
+                            "Intenté todas las dietas: keto, ayuno intermitente, contar calorías... nada funcionaba. Hugo me enseñó que no se trata de restricción, sino de nutrición inteligente. ¡En 3 meses perdí lo que no pude en 3 años! Ahora tengo más energía que nunca y mi esposo dice que luzco 10 años más joven."
+                            <p class="testimonial-author">- María González, 38 años, Empresaria</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story 2 -->
+            <div class="success-story">
+                <h3>Carlos Gana 8kg de Músculo Puro Sin Grasa (¡En Solo 12 Semanas!)</h3>
+                <div class="story-content">
+                    <img src="resultado4.png" alt="Transformación de Carlos" class="story-image">
+                    <div class="story-text">
+                        <div class="results-box">
+                            <h4>RESULTADOS IMPRESIONANTES:</h4>
+                            <ul>
+                                <li>Ganó 8kg de masa muscular magra</li>
+                                <li>Redujo 5% de grasa corporal</li>
+                                <li>Aumentó su fuerza en 45%</li>
+                                <li>Mejoró su rendimiento deportivo</li>
+                                <li>Define su abdomen por primera vez en su vida</li>
+                            </ul>
+                        </div>
+                        <div class="testimonial">
+                            "Siempre fui el 'flaco' del gimnasio. Comía mucho pero no ganaba músculo. Hugo me diseñó un plan de alimentación específico para mi metabolismo y en 3 meses logré lo que no pude en 2 años. Ahora mis amigos me preguntan qué esteroides uso... ¡pero es solo nutrición científica!"
+                            <p class="testimonial-author">- Carlos Ramírez, 29 años, Ingeniero</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story 3 -->
+            <div class="success-story">
+                <h3>Laura Pierde 12kg Después del Embarazo y Recupera Su Confianza</h3>
+                <div class="story-content">
+                    <img src="resultado1.png" alt="Transformación de Laura" class="story-image">
+                    <div class="story-text">
+                        <div class="results-box">
+                            <h4>RESULTADOS ASOMBROSOS:</h4>
+                            <ul>
+                                <li>Perdió 12 kilos de grasa post-parto</li>
+                                <li>Recuperó su talla pre-embarazo</li>
+                                <li>Aumentó su energía mientras amamantaba</li>
+                                <li>Mejoró su calidad de sueño</li>
+                                <li>Volvió a usar su ropa favorita</li>
+                            </ul>
+                        </div>
+                        <div class="testimonial">
+                            "Después de tener a mi bebé, me sentía perdida. No sabía cómo alimentarme bien mientras amamantaba y cuidaba a mi hijo. Hugo me creó un plan perfecto que me dio energía, me ayudó a perder peso de forma saludable y lo mejor: ¡no tuve que renunciar a mis comidas favoritas!"
+                            <p class="testimonial-author">- Laura Martínez, 32 años, Madre y Contadora</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="https://wa.me/524521828796" class="cta-primary">¡Yo También Quiero Estos Resultados!</a>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works" id="como-funciona">
+            <h2>Cómo Esta Consulta GRATUITA Te Ayudará a Transformar Tu Cuerpo:</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <h3>1. Tu Plan Personalizado de Transformación:</h3>
+                    <p>Recibirás un plan nutricional diseñado específicamente para TI. No dietas genéricas de internet, sino una estrategia científica adaptada a tu metabolismo, estilo de vida y objetivos.</p>
+                </div>
+
+                <div class="step">
+                    <h3>2. Descubre Los Secretos de la Nutrición Efectiva:</h3>
+                    <p>Aprenderás estrategias probadas que han ayudado a cientos de personas a perder peso, ganar músculo y sentirse increíbles. Sin modas pasajeras, solo ciencia comprobada.</p>
+                </div>
+
+                <div class="step">
+                    <h3>3. Respuestas a Todas Tus Preguntas:</h3>
+                    <p>Pregunta cualquier cosa sobre nutrición, suplementación, ejercicio o hábitos saludables. Obtendrás respuestas claras y accionables de un nutriólogo certificado con resultados comprobados.</p>
+                </div>
+
+                <div class="step">
+                    <h3>4. La MEJOR Estrategia Para Tu Objetivo Específico:</h3>
+                    <p>Ya sea perder grasa, ganar músculo, mejorar tu rendimiento deportivo o simplemente sentirte mejor, aprenderás exactamente qué comer, cuándo y por qué.</p>
+                </div>
+
+                <div class="step">
+                    <h3>5. Cómo Superar Tu Estancamiento Actual:</h3>
+                    <p>Descubre por qué no has logrado tus objetivos hasta ahora y qué cambios específicos necesitas hacer para ver resultados reales en las próximas semanas.</p>
+                </div>
+
+                <div class="step">
+                    <h3>6. Multiplica Tu Progreso 10X:</h3>
+                    <p>100% GRATIS, sin compromiso. Obtén tu sesión de estrategia personalizada y comienza tu transformación HOY.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="https://wa.me/524521828796" class="cta-secondary">¡Reserva Tu Consulta Ahora!</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="sobre-mi">
+            <div class="about-content">
+                <img src="foto_perfil.jpg" alt="Hugo Josafath Pérez Rosas - Nutriólogo Certificado" class="about-image">
+                <div class="about-text">
+                    <h2>¿Funcionará Realmente Para Ti?</h2>
+                    <p>Si te estás haciendo esa pregunta ahora mismo, significa que eres inteligente.</p>
+                    <p>Y te diré algo que la mayoría de "nutriólogos" no te dirán:</p>
+                    <p><strong>No existe una dieta "talla única" que funcione para todos.</strong></p>
+                    <p>Aquí está la verdad: Tu cuerpo es ÚNICO. Tienes tu propio metabolismo, tus propias necesidades, tus propios objetivos y tu propio estilo de vida.</p>
+                    <p>Por eso cualquiera que intente venderte un plan "mágico" sin tomarse el tiempo de entender EXACTAMENTE cómo funciona tu cuerpo, está mintiendo o es ingenuo.</p>
+                    <p><strong>Y por eso voy a analizar tu caso específico y diseñarte un plan personalizado, GRATIS.</strong></p>
+                    
+                    <div style="margin-top: 40px; padding: 30px; background: #2a2a2a; border-radius: 15px; border-left: 5px solid #8BC34A;">
+                        <h3 style="color: #8BC34A; margin-bottom: 15px;">Sobre Mí:</h3>
+                        <p>Mi nombre es <strong>Hugo Josafath Pérez Rosas</strong>, y me APASIONA ayudar a personas como tú a transformar sus cuerpos y sus vidas a través de la nutrición científica.</p>
+                        <p>Soy Nutriólogo titulado por la Universidad de Guadalajara (promedio 92/100) y he ayudado a cientos de personas a lograr resultados que nunca creyeron posibles.</p>
+                        <p>Mi experiencia incluye trabajo en comedores industriales atendiendo a más de 100 personas diarias, lo que me ha dado una perspectiva única sobre nutrición práctica y efectiva en el mundo real.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Credentials -->
+        <section class="credentials" id="credenciales">
+            <h2>Credenciales & Formación Profesional</h2>
+            <div class="certificates-grid">
+                <div class="certificate-item">
+                    <img src="constancia1.jpg" alt="Constancia Universidad de Guadalajara">
+                </div>
+                <div class="certificate-item">
+                    <img src="constancia2.jpg" alt="Constancia Colegio Mexicano de Nutriólogos">
+                </div>
+            </div>
+            
+            <div style="max-width: 800px; margin: 50px auto; text-align: center;">
+                <h3 style="color: #8BC34A; font-size: 2em; margin-bottom: 20px;">Formación Continua:</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="font-size: 1.2em; margin: 15px 0; color: #d0d0d0;">✓ Certificado en Suplementación Deportiva - CDEFIS</li>
+                    <li style="font-size: 1.2em; margin: 15px 0; color: #d0d0d0;">✓ Manejo Higiénico de Alimentos - Fundación Carlos Slim</li>
+                    <li style="font-size: 1.2em; margin: 15px 0; color: #d0d0d0;">✓ Herramientas para el Desarrollo del Aprendizaje en la Clínica</li>
+                    <li style="font-size: 1.2em; margin: 15px 0; color: #d0d0d0;">✓ Expositor Certificado - Papirolas</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="final-cta">
+            <h2>¿Listo Para Transformar Tu Cuerpo y Tu Vida?</h2>
+            <p>Agenda tu consulta GRATUITA ahora y comienza tu transformación hoy mismo.</p>
+            <a href="https://wa.me/524521828796" class="cta-final-btn">¡SÍ! Quiero Mi Consulta Gratis</a>
+            <p style="margin-top: 30px; font-weight: bold;">** CUPOS LIMITADOS - SOLO 5 ESPACIOS ESTE MES **</p>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contacto">
+            <h3 style="font-size: 2em; margin-bottom: 20px;">HUGO JOSAFATH PÉREZ ROSAS</h3>
+            <p style="font-size: 1.3em; color: #F44336; margin-bottom: 20px;">Nutriólogo Certificado</p>
+            
+            <div class="contact-links">
+                <a href="https://wa.me/524521828796" class="contact-link">📱 WhatsApp: 452 182 8796</a>
+                <a href="/cdn-cgi/l/email-protection#cba3beaca4e5bbaeb9aeb1f8fdfefa8baaa7bea6a5a4b8e5beaface5a6b3" class="contact-link">✉️ Email: <span class="__cf_email__" data-cfemail="acc4d9cbc382dcc9dec9d69f9a999deccdc0d9c1c2c3df82d9c8cb82c1d4">[email&#160;protected]</span></a>
+                <a href="https://www.linkedin.com/in/hugo-perez-rosas-811b451aa/" class="contact-link">💼 LinkedIn</a>
+            </div>
+            
+            <p style="margin-top: 30px; color: #666;">📍 Guadalajara, Jalisco, México</p>
+            <p style="margi
